@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác nhận thông tin & Xem Video</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #video-section {
+            display: none;
+            text-align: center;
+        }
+
+        .user-greeting {
+            margin-bottom: 15px;
+            color: #28a745;
+            font-size: 18px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- FORM NHẬP THÔNG TIN -->
+        <div id="form-section">
+            <h2>Nhập thông tin nhận quà của A8 nha</h2>
+            <form id="infoForm">
+                <div class="form-group">
+                    <label for="fullname">Họ và tên:</label>
+                    <input type="text" id="fullname" placeholder="Ví dụ: Phạm Thanh Vinh" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Ngày tháng năm sinh:</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <button type="submit">Lụm lúa</button>
+            </form>
+        </div>
+
+        <!-- TRANG XEM VIDEO -->
+        <div id="video-section">
+            <h2 class="user-greeting" id="greetingText"></h2>
+            <p style="margin-bottom: 15px; color: #666;">Chỉ có làm mới có ăn! Vậy xíu nữa hãy trả lời câu hỏi của tiểu đội 8 để có kẹo ăn nha</p>
+
+            <video id="myVideo" controls>
+                <source src="huan.mp4" type="video/mp4">
+            
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('infoForm');
+        const formSection = document.getElementById('form-section');
+        const videoSection = document.getElementById('video-section');
+        const greetingText = document.getElementById('greetingText');
+        const myVideo = document.getElementById('myVideo');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullname = document.getElementById('fullname').value;
+            const dob = document.getElementById('dob').value;
+            const formattedDob = dob.split('-').reverse().join('/');
+
+            greetingText.innerHTML = `CHÚC MỪNG! <strong>${fullname}</strong>!<br><small>bạn đã bị lừa! </small>`;
+
+            formSection.style.display = 'none';
+            videoSection.style.display = 'block';
+
+            // Phát video sau khi bấm xác nhận
+            myVideo.play().catch(() => {});
+        });
+    </script>
+
+</body>
+</html>
